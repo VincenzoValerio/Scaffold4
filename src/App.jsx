@@ -2,12 +2,6 @@
 
 import { useState } from "react"
 
-// const todoList = [
-// 	"realizzare scaffold",
-// 	"popolare componenti",
-// 	"testare applicazione"
-// ]
-
 export default function App() {
 
 	function addTodo() {
@@ -22,14 +16,38 @@ export default function App() {
 		// sintassi alternativa per copia array
 		const nuovoValore = [
 			...todoList,
-			"Nuovo Elemento"
+			userInput
 		]
 
 		setTodoList(nuovoValore)
 
+		setUserInput("")
 	}
 
-	const [todoList, setTodoList] = useState(["uno", "due", "tre"])
+	function updateUserText(event) {
+		// const inputEl = event.target // il soggetto dell'evento = <input>
+		// const valoreInput = inputEl.value // il valore dell'input
+
+		// console.log("Qualcosa è cambiato")
+
+		// setUserInput(valoreInput)
+
+		setUserInput(event.target.value) // <-- versione in unica riga
+	}
+
+	// const [todoList, setTodoList] = useState(["uno", "due", "tre"])
+
+	// const todoListInitial = [
+	// 	"realizzare scaffold",
+	// 	"popolare componenti",
+	// 	"testare applicazione"
+	// ]
+
+	// const [todoList, setTodoList] = useState(todoListInitial)
+
+	const [todoList, setTodoList] = useState([])
+
+	const [userInput, setUserInput] = useState("")
 
 	return (
 		<>
@@ -40,8 +58,10 @@ export default function App() {
 				{todoList.map((todoItem, i) => <li key={i}>{todoItem}</li>)}
 			</ul>
 
-			<input type="text" placeholder="nuovo todo" />
+			<input onChange={updateUserText} type="text" placeholder="nuovo todo" />
 			<button onClick={addTodo}>Aggiungi elemento</button>
+
+			<p>L'utente ha scritto: {userInput}</p>
 
 			{/* <Componente /> */}
 		</>
